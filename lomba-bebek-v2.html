@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lomba Bebek: Kuis Pilihan Ganda</title>
+<style>
+:root{--bg:#fff4d6;--card:#fff;--tx:#2b2150;--mut:#6d6590;--bd:#f0dca0;--ac:#ff5d8f;--ac2:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1636;--card:#2a2350;--tx:#f5f1ff;--mut:#b4acd6;--bd:#42397a;--ac:#ff7aa5;--ac2:#25103a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1636;--card:#2a2350;--tx:#f5f1ff;--mut:#b4acd6;--bd:#42397a;--ac:#ff7aa5;--ac2:#25103a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:1.6rem;margin:0 0 2px;text-align:center}
+.sub{color:var(--mut);margin:0 0 14px;text-align:center;font-size:.92rem}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:700;font-size:.88rem;margin-bottom:5px}
+textarea{width:100%;min-height:150px;resize:vertical;padding:10px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;font-size:.9rem}
+.hint{font-size:.76rem;color:var(--mut);margin-top:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chk{display:flex;gap:8px;align-items:center;font-size:.88rem;color:var(--mut);font-weight:500;margin:0}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 20px;cursor:pointer;background:var(--ac);color:var(--ac2);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+button.sec{background:transparent;color:var(--tx);border:2px solid var(--bd);box-shadow:none}
+button:disabled{opacity:.5;cursor:not-allowed}
+#go{flex:1;font-size:1.1rem}
+.stat{color:var(--mut);font-size:.85rem}
+#msg{text-align:center;font-weight:800;min-height:1.6em;margin:0 0 8px}
+.pond{position:relative;border-radius:18px;overflow:hidden;border:4px solid #1b84c4;margin-bottom:14px;
+background:
+radial-gradient(ellipse at 50% 100%,transparent 58%,rgba(255,255,255,.28) 60% 66%,transparent 68%) 0 0/64px 26px,
+radial-gradient(ellipse at 50% 100%,transparent 58%,rgba(255,255,255,.18) 60% 66%,transparent 68%) 30px 12px/90px 30px,
+linear-gradient(#7fdcff,#1fa3e8);animation:wave 4s linear infinite}
+@keyframes wave{to{background-position:64px 0,-60px 12px,0 0}}
+.fin{position:absolute;top:0;bottom:0;right:0;width:24px;z-index:1;background:repeating-conic-gradient(#222 0 25%,#fff 0 50%) 0 0/12px 12px}
+.duck{position:absolute;width:64px;height:64px}
+.duck svg{display:block;overflow:visible}
+.duck .nm{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:-4px;font-size:.74rem;font-weight:800;padding:1px 9px;border-radius:99px;color:#fff;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 0 rgba(0,0,0,.22);border:2px solid #fff}
+.run svg{animation:bob .32s ease-in-out infinite alternate;transform-origin:50% 90%}
+@keyframes bob{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(4deg) translateY(-4px)}}
+.win svg{animation:hop .45s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-10px) scale(1.25)}}
+ol{margin:0;padding-left:1.3rem}li{margin-bottom:6px;font-size:.92rem}li b{color:var(--ac)}
+.ov{position:fixed;inset:0;background:rgba(20,10,50,.62);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.ov[hidden]{display:none}
+.pop{background:var(--card);color:var(--tx);border:4px solid var(--ac);border-radius:22px;padding:20px 18px;max-width:460px;width:100%;max-height:92vh;overflow:auto;text-align:center;animation:pp .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pp{from{transform:scale(.4);opacity:0}}
+.pop .t{font-size:.85rem;color:var(--mut);font-weight:700}
+.pop .w{font-size:1.9rem;font-weight:900;color:var(--ac);margin:2px 0 8px;word-break:break-word}
+.pop .q{font-size:1.2rem;font-weight:700;margin:0 0 10px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin:8px 0;padding:11px 12px;border-radius:14px;background:var(--bg);color:var(--tx);border:2px solid var(--bd);box-shadow:none;font-weight:700}
+.opt i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--ac2);flex:none}
+.opt.ok{background:#2e9e4f;border-color:#2e9e4f;color:#fff}
+.opt.bad{background:#d64545;border-color:#d64545;color:#fff}
+.opt.pick{border-color:var(--ac)}
+#pr{font-weight:800;min-height:1.5em;margin:6px 0 10px}
+.cf{position:fixed;top:-20px;font-size:22px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<main>
+<h1>🦆 Lomba Bebek Kuis</h1>
+<p class="sub">Semua bebek berenang di kolam yang sama. Sang juara menjawab pertanyaan pilihan ganda.</p>
+
+<div class="card">
+<div class="grid">
+<div><label for="names">Nama peserta (satu per baris)</label>
+<textarea id="names"></textarea></div>
+<div><label for="qs">Pertanyaan pilihan ganda</label>
+<textarea id="qs"></textarea>
+<div class="hint">Pisahkan tiap soal dengan baris kosong. Baris pertama = soal, baris berikutnya = pilihan. Tandai jawaban benar dengan * di akhir.</div></div>
+</div>
+<div class="row" style="margin-top:10px">
+<label class="chk"><input type="checkbox" id="uniq" checked> Pemenang tidak ikut lagi</label>
+<label class="chk"><input type="checkbox" id="rnd"> Acak urutan soal</label>
+<span class="stat" id="stat"></span>
+</div>
+</div>
+
+<p id="msg"></p>
+<div class="pond" id="pond"></div>
+
+<div class="row" style="margin-bottom:14px">
+<button id="go">🏁 Mulai Lomba</button>
+<button class="sec" id="reset">Ulang</button>
+</div>
+
+<div class="card" id="histCard" hidden>
+<label>Riwayat juara</label>
+<ol id="hist"></ol>
+</div>
+</main>
+
+<div class="ov" id="ov" hidden>
+<div class="pop" role="dialog" aria-modal="true">
+<div class="t" id="pt"></div>
+<div class="w" id="pw"></div>
+<p class="q" id="pq"></p>
+<div id="po"></div>
+<div id="pr"></div>
+<button id="ok" hidden>Lanjut</button>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const lines=t=>t.split("\n").map(s=>s.trim()).filter(Boolean);
+const SAMPLE_N="Andi\nBudi\nCitra\nDewi\nEko\nFani";
+const SAMPLE_Q="Ibu kota Indonesia?\nBandung\nJakarta*\nSurabaya\nMedan\n\nPlanet terbesar di tata surya?\nMars\nSaturnus\nJupiter*\nBumi\n\nHewan apa yang suaranya “kwek kwek”?\nAyam\nBebek*\nKucing\nSapi\n\nBerapa hasil 7 x 8?\n54\n56*\n58\n64";
+const D=[{b:"#ffd93b",w:"#f5b800",c:"#e08a00"},{b:"#ff9ecb",w:"#f06fa8",c:"#d6336c"},{b:"#8fdcff",w:"#4cb7ea",c:"#1c7fb8"},{b:"#b6ee73",w:"#86cf3d",c:"#4c9a2a"},{b:"#c9a7ff",w:"#a07af0",c:"#7048c8"},{b:"#ffb470",w:"#f58a3a",c:"#d4660f"},{b:"#ffffff",w:"#dfe6ee",c:"#6b7a8c"},{b:"#ff8f8f",w:"#f26666",c:"#d03a3a"}];
+const ACC=[
+ "",
+ '<path d="M42 12L50 -4L58 12Z" fill="#ff5d8f"/><circle cx="50" cy="-4" r="3" fill="#ffd93b"/><path d="M44 8L56 8" stroke="#fff" stroke-width="2"/>',
+ '<path d="M40 14L30 7L31 21Z M40 14L50 7L49 21Z" fill="#ff4d79"/><circle cx="40" cy="14" r="3" fill="#c9184a"/>',
+ '<g transform="translate(42 11)"><circle cy="-5" r="3.5" fill="#fff"/><circle cy="5" r="3.5" fill="#fff"/><circle cx="-5" r="3.5" fill="#fff"/><circle cx="5" r="3.5" fill="#fff"/><circle r="3" fill="#ffb300"/></g>',
+ '<rect x="46" y="16" width="16" height="10" rx="5" fill="#222"/><path d="M46 20L40 18" stroke="#222" stroke-width="2"/><path d="M50 18L53 18" stroke="#fff" stroke-width="1.5" opacity=".7"/>'
+];
+function duck(i){
+  const k=D[i%D.length],a=ACC[i%ACC.length],hideEye=(i%ACC.length)===4;
+  return '<svg viewBox="0 -8 76 72" width="64" height="64">'+
+  '<ellipse cx="36" cy="58" rx="30" ry="5" fill="#fff" opacity=".5"/>'+
+  '<path d="M12 40Q0 30 7 27Q13 33 18 36Z" fill="'+k.b+'"/>'+
+  '<ellipse cx="34" cy="43" rx="25" ry="16" fill="'+k.b+'"/>'+
+  '<ellipse cx="30" cy="45" rx="12" ry="7" fill="'+k.w+'" transform="rotate(-15 30 45)"/>'+
+  '<circle cx="50" cy="24" r="16" fill="'+k.b+'"/>'+
+  '<path d="M47 9Q44 1 50 4M52 8Q54 0 58 4" stroke="'+k.w+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>'+
+  '<path d="M63 24Q76 22 74 30Q70 35 62 32Z" fill="#ff9f1c"/><path d="M64 29Q69 31 72 28" stroke="#c46a00" stroke-width="1.3" fill="none" stroke-linecap="round"/>'+
+  (hideEye?'':'<circle cx="55" cy="21" r="5.5" fill="#fff"/><circle cx="56.5" cy="21.5" r="3.4" fill="#222"/><circle cx="57.8" cy="19.8" r="1.4" fill="#fff"/>')+
+  '<ellipse cx="50" cy="31" rx="3.8" ry="2.4" fill="#ff6b8b" opacity=".6"/>'+a+'</svg>';
+}
+
+let pool=null,qleft=[],hist=[],racing=false,racers=[],cur=null,H=260;
+
+let n0=SAMPLE_N,q0=SAMPLE_Q;
+try{const s=JSON.parse(localStorage.getItem("lomba2-data")||"null");if(s){n0=s.n;q0=s.q}}catch(e){}
+$("names").value=n0;$("qs").value=q0;
+function save(){try{localStorage.setItem("lomba2-data",JSON.stringify({n:$("names").value,q:$("qs").value}))}catch(e){}}
+
+function parseQ(t){
+  return t.replace(/\r/g,"").split(/\n\s*\n/).map(lines).filter(a=>a.length).map(a=>{
+    let c=-1;
+    const o=a.slice(1,7).map((s,j)=>{const star=/\*\s*$/.test(s);if(star)c=j;return s.replace(/\*\s*$/,"").trim().replace(/^[A-Da-d][.)]\s+/,"")});
+    return{q:a[0],o,c};
+  });
+}
+const curNames=()=>pool||lines($("names").value);
+
+function draw(){
+  const pond=$("pond");pond.innerHTML='<div class="fin"></div>';
+  const names=curNames(),n=names.length;
+  H=Math.max(230,Math.min(420,150+n*24));pond.style.height=H+"px";
+  const slots=names.map((_,i)=>i).sort(()=>Math.random()-.5);
+  const top=38,range=Math.max(H-top-76,0);
+  racers=names.map((nm,i)=>{
+    const el=document.createElement("div");el.className="duck";
+    el.innerHTML=duck(i);
+    const c=document.createElement("span");c.className="nm";c.textContent=nm;c.style.background=D[i%D.length].c;el.append(c);
+    pond.append(el);
+    const y=n>1?top+range*slots[i]/(n-1):top+range/2;
+    return{name:nm,el,p:0,sp:1,t:0,y,ph:Math.random()*6};
+  });
+  place(0);
+}
+function place(now){
+  racers.forEach(r=>{
+    const yy=r.y+Math.sin(now/260+r.ph)*(racing?5:0);
+    r.el.style.left="calc(8px + (100% - 100px) * "+(r.p/100)+")";
+    r.el.style.top=yy+"px";r.el.style.zIndex=Math.round(yy);
+  });
+}
+function stat(){$("stat").textContent=lines($("names").value).length+" peserta · "+parseQ($("qs").value).length+" soal"}
+function full(){
+  pool=null;qleft=parseQ($("qs").value).map((_,i)=>i);hist=[];renderHist();draw();stat();
+  $("go").disabled=false;$("go").textContent="🏁 Mulai Lomba";$("msg").textContent="Siap? Tekan Mulai Lomba!";
+}
+["names","qs"].forEach(i=>$(i).addEventListener("input",()=>{save();if(!racing)full()}));
+$("uniq").addEventListener("change",()=>{if(!racing)full()});
+
+function renderHist(){
+  $("hist").innerHTML="";
+  hist.forEach(h=>{const li=document.createElement("li");const b=document.createElement("b");b.textContent="🏆 "+h.name;
+    li.append(b,document.createTextNode(" — "+h.q+(h.ans?" → "+h.ans+(h.ok===null?"":h.ok?" ✅":" ❌"):"")));$("hist").append(li)});
+  $("histCard").hidden=!hist.length;
+}
+function confetti(){
+  const em=["🎉","🎊","⭐","✨","🦆","💛","💖"];
+  for(let i=0;i<44;i++){const s=document.createElement("span");s.className="cf";s.textContent=em[i%em.length];
+    s.style.left=Math.random()*100+"vw";s.style.animationDuration=(2+Math.random()*2.5)+"s";s.style.animationDelay=Math.random()*.6+"s";
+    document.body.append(s);setTimeout(()=>s.remove(),5500)}
+}
+
+$("go").onclick=()=>{
+  if(racing)return;
+  const all=lines($("names").value);
+  if(!all.length||!parseQ($("qs").value).length){$("msg").textContent="Isi nama dan soal dulu ya.";return}
+  if(!qleft.length){$("msg").textContent="Semua soal sudah terjawab 🎉";$("go").disabled=true;return}
+  if(!pool)pool=all.slice();
+  if(!pool.length){$("msg").textContent="Peserta habis. Tekan Ulang.";$("go").disabled=true;return}
+  racing=true;$("go").disabled=true;draw();
+  racers.forEach(r=>r.el.classList.add("run"));
+  let n=3;$("msg").textContent="Siap… 3";
+  const cd=setInterval(()=>{n--;
+    if(n>0){$("msg").textContent="Siap… "+n;return}
+    clearInterval(cd);$("msg").textContent="MULAI! 🏁";run();
+  },700);
+};
+
+function run(){
+  let last=performance.now(),lt=0;
+  function frame(now){
+    const dt=Math.min((now-last)/1000,.05);last=now;
+    let top=null,lead=racers[0];
+    for(const r of racers){
+      r.t-=dt;
+      if(r.t<=0){r.sp=.55+Math.random()*1.35;r.t=.3+Math.random()*.6}
+      r.p+=r.sp*11*dt;
+      if(r.p>lead.p)lead=r;
+      if(r.p>=100&&(!top||r.p>top.p))top=r;
+    }
+    place(now);
+    if(top){top.p=100;racing=true;place(now);finish(top);return}
+    if(now-lt>700&&lead.p>8){lt=now;$("msg").textContent="🦆 "+lead.name+" memimpin!"}
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+function finish(w){
+  racers.forEach(r=>r.el.classList.remove("run"));
+  w.el.classList.add("win");
+  const Q=parseQ($("qs").value);
+  const pos=$("rnd").checked?Math.floor(Math.random()*qleft.length):0;
+  const qi=qleft.splice(pos,1)[0];
+  const q=Q[qi];
+  cur={name:w.name,q};
+  if($("uniq").checked){const i=pool.indexOf(w.name);if(i>-1)pool.splice(i,1)}
+  $("msg").textContent="🏆 "+w.name+" juara!";
+  $("pt").textContent="Soal "+(Q.length-qleft.length)+" dari "+Q.length;
+  $("pw").textContent="🏆 "+w.name;
+  $("pq").textContent=q.q;$("pr").textContent="";$("ok").hidden=true;
+  const po=$("po");po.innerHTML="";
+  q.o.forEach((t,k)=>{
+    const b=document.createElement("button");b.className="opt";
+    const i=document.createElement("i");i.textContent="ABCDEF"[k];
+    b.append(i,document.createTextNode(t));b.onclick=()=>answer(k);po.append(b);
+  });
+  if(!q.o.length){hist.push({name:w.name,q:q.q,ans:null,ok:null});renderHist();$("ok").hidden=false}
+  $("ov").hidden=false;confetti();
+}
+
+function answer(k){
+  const q=cur.q,btns=[...$("po").children];
+  if(btns[0].disabled)return;
+  btns.forEach(b=>b.disabled=true);
+  btns[k].classList.add("pick");
+  let ok=null;
+  if(q.c>=0){
+    ok=k===q.c;btns[q.c].classList.add("ok");if(!ok)btns[k].classList.add("bad");
+    $("pr").textContent=ok?"Benar! 🎉 Hebat, "+cur.name+"!":"Yah, kurang tepat. Jawabannya: "+q.o[q.c];
+    if(ok)confetti();
+  }else $("pr").textContent="Jawaban dicatat 👍";
+  hist.push({name:cur.name,q:q.q,ans:q.o[k],ok});renderHist();
+  $("ok").hidden=false;
+}
+
+$("ok").onclick=()=>{
+  $("ov").hidden=true;racing=false;
+  if(!qleft.length){$("go").disabled=true;$("go").textContent="Selesai";$("msg").textContent="Semua soal sudah terjawab 🎉";return}
+  $("go").disabled=false;$("go").textContent="🏁 Lomba Berikutnya";
+  if($("uniq").checked)draw();
+};
+$("reset").onclick=()=>{$("ov").hidden=true;racing=false;full()};
+full();
+</script>
+</body>
+</html>
